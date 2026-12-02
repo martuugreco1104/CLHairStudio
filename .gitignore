@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Production Build
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Vite & Bundler Cache
+.cache/
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+
+# Logs
+*.log
+*-debug.log*
+logs/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Temporary
+.tmp-*
+.claude-replay.*
+/.plugins/
+/.opencode-skills/
