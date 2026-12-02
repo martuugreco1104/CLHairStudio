@@ -54,9 +54,11 @@ function LineIcon({ children }: { children: ReactNode }) {
 function BeforeAfterSlider({
   beforeImg,
   afterImg,
+  title,
 }: {
   beforeImg: string
   afterImg: string
+  title: string
 }) {
   const [sliderPos, setSliderPos] = useState(50)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -136,6 +138,22 @@ function BeforeAfterSlider({
     }
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      setSliderPos((prev) => Math.max(0, prev - 5))
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      setSliderPos((prev) => Math.min(100, prev + 5))
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      setSliderPos(0)
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      setSliderPos(100)
+    }
+  }
+
   return (
     <div
       ref={containerRef}
@@ -144,13 +162,20 @@ function BeforeAfterSlider({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      role="region"
-      aria-label="Comparador deslizable de antes y después"
+      onKeyDown={handleKeyDown}
+      role="slider"
+      tabIndex={0}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(sliderPos)}
+      aria-label={`Comparador antes y después de ${title}`}
     >
       <img
         src={afterImg}
-        alt="Resultado Después"
+        alt={`${title} — después`}
         className="slider-img"
+        loading="lazy"
+        decoding="async"
       />
       <span className="tag after">Después</span>
 
@@ -163,14 +188,16 @@ function BeforeAfterSlider({
       >
         <img
           src={beforeImg}
-          alt="Estado Antes"
+          alt={`${title} — antes`}
           className="slider-img"
+          loading="lazy"
+          decoding="async"
         />
         <span className="tag before">Antes</span>
       </div>
 
       <div className="slider-divider" style={{ left: `${sliderPos}%` }}>
-        <div className="slider-thumb" aria-label="Deslizar">
+        <div className="slider-thumb" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -228,12 +255,12 @@ const services = [
     title: 'Peinados Sociales',
     subtitle: 'Eventos y Galas',
     price: 'desde $50.000',
-    combo: 'Coordinación con Makeup en el estudio',
-    desc: 'Looks para eventos, fiestas y producciones fotográficas con posibilidad de coordinar maquillaje en el mismo espacio.',
+    combo: 'Eventos, Fiestas & Galas',
+    desc: 'Looks diseñados para eventos, fiestas y producciones fotográficas, pensados para acompañar tu estilo y durar impecables toda la jornada.',
     points: [
       'Ondas, recogidos y semirrecogidos',
-      'Fijación duradera y flexible',
-      'Espacio conjunto con makeup artists',
+      'Fijación duradera, liviana y flexible',
+      'Asesoramiento según tu outfit y tipo de pelo',
     ],
     image: servicioPeinado,
   },
@@ -290,15 +317,43 @@ function App() {
   // Selector interactivo de variedad para Card 1 (Fidelité)
   const [fideliteVariant, setFideliteVariant] = useState<'keratina' | 'almendras' | 'coco'>('keratina')
   const [isFading, setIsFading] = useState(false)
+  const fadeTimeoutRef = useRef<number | null>(null)
 
   const handleFideliteVariant = (variant: 'keratina' | 'almendras' | 'coco') => {
     if (variant === fideliteVariant) return
+    if (fadeTimeoutRef.current !== null) {
+      window.clearTimeout(fadeTimeoutRef.current)
+    }
     setIsFading(true)
-    setTimeout(() => {
+    fadeTimeoutRef.current = window.setTimeout(() => {
       setFideliteVariant(variant)
       setIsFading(false)
+      fadeTimeoutRef.current = null
     }, 120)
   }
+
+  useEffect(() => {
+    return () => {
+      if (fadeTimeoutRef.current !== null) {
+        window.clearTimeout(fadeTimeoutRef.current)
+      }
+    }
+  }, [])
+
+  // Bloqueo de scroll y cierre por Escape cuando el menú mobile está abierto
+  useEffect(() => {
+    if (!menuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
 
   const fideliteImg =
     fideliteVariant === 'keratina'
@@ -379,35 +434,42 @@ function App() {
           </div>
 
           <div className="mobile-menu-nav-list">
-            <a href="#servicios" onClick={closeMenu}>
+            <a href="#servicios" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
               <span className="nav-num">01</span>
               <span className="nav-text">Servicios & Precios</span>
-              <span className="mobile-nav-arrow">→</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#resultados" onClick={closeMenu}>
+            <a href="#resultados" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
               <span className="nav-num">02</span>
               <span className="nav-text">Antes y Después</span>
-              <span className="mobile-nav-arrow">→</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#productos" onClick={closeMenu}>
+            <a href="#productos" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
               <span className="nav-num">03</span>
               <span className="nav-text">Productos en Estudio</span>
-              <span className="mobile-nav-arrow">→</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#estudio" onClick={closeMenu}>
+            <a href="#estudio" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
               <span className="nav-num">04</span>
               <span className="nav-text">Sobre Cande</span>
-              <span className="mobile-nav-arrow">→</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#preguntas" onClick={closeMenu}>
+            <a href="#preguntas" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>
               <span className="nav-num">05</span>
               <span className="nav-text">Preguntas Frecuentes</span>
-              <span className="mobile-nav-arrow">→</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">→</span>
             </a>
           </div>
 
           <div className="mobile-menu-footer">
-            <a className="pill primary mobile-menu-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
+            <a
+              className="pill primary mobile-menu-cta"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              tabIndex={menuOpen ? 0 : -1}
+            >
               Escribime por DM <Arrow />
             </a>
             <div className="mobile-menu-info">
@@ -422,7 +484,7 @@ function App() {
       {/* Navbar con Logo Original y Navegación Desktop */}
       <header className="nav-shell">
         <a aria-label="CL Hair Studio, inicio" className="brand" href="#inicio" onClick={closeMenu}>
-          <img src={clLogo} alt="CL Hair Studio" className="brand-logo" />
+          <img src={clLogo} alt="CL Hair Studio" className="brand-logo" decoding="async" />
         </a>
 
         {/* Navegación Desktop (5 ítems limpios) */}
@@ -434,11 +496,12 @@ function App() {
           <a href="#preguntas">Preguntas</a>
         </nav>
 
-        <a className="pill primary nav-cta whitespace-nowrap" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+        <a className="pill primary nav-cta whitespace-nowrap" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Reservar turno <Arrow />
         </a>
 
         <button
+          type="button"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           className={`menu-button ${menuOpen ? 'open' : ''}`}
@@ -449,12 +512,15 @@ function App() {
         </button>
       </header>
 
+      <main>
       {/* 2. Hero Limpio con encuadre de luz neón completo sin cortes */}
       <section className="hero min-h-[85vh] lg:min-h-[90vh] relative overflow-hidden" id="inicio">
         <img
           src={heroImage}
           alt="Estudio CL Hair Studio en Villa Luro"
           className="hero-bg-img absolute inset-0 w-full h-full object-cover object-[50%_15%] pointer-events-none"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="hero-shade" />
         <div className="hero-content">
@@ -467,7 +533,7 @@ function App() {
             Alisado con células madres sin formol, botox capilar, cortes con asesoramiento y peinados en nuestro estudio de Villa Luro. Pelo saludable, sin daño y sin vapores tóxicos.
           </p>
           <div className="hero-actions">
-            <a className="pill primary" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+            <a className="pill primary" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               Reservar turno <Arrow />
             </a>
             <a className="pill ghost" href="#servicios">
@@ -525,7 +591,7 @@ function App() {
         </article>
       </section>
 
-      {/* 4. Sección Servicios (Copy conciso y precios destacados) */}
+      {/* 4. Sección Servicios (Grilla editorial 2x2 de tarjetas horizontales) */}
       <section className="section services" id="servicios">
         <div className="section-heading">
           <div>
@@ -534,31 +600,37 @@ function App() {
           </div>
           <p>Tratamientos 100% sin formol y cortes con diagnóstico honesto, pensados para cuidar tu fibra capilar.</p>
         </div>
-        <div className="service-grid">
+        <div className="service-grid grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {services.map((service) => (
-            <article className="service-card" key={service.title}>
-              <div
-                aria-label={`Fotografía de ${service.title}`}
-                className="service-image"
-                style={{ backgroundImage: `url(${service.image})` }}
-              />
-              <div className="service-copy">
+            <article className="service-card flex flex-col sm:flex-row rounded-3xl overflow-hidden" key={service.title}>
+              <div className="service-media sm:w-[44%] aspect-[3/4] sm:aspect-auto sm:min-h-[380px] sm:relative overflow-hidden shrink-0">
+                <img
+                  src={service.image}
+                  alt={`Fotografía de ${service.title}`}
+                  className="service-img w-full h-full object-cover object-top sm:absolute sm:inset-0"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="service-copy sm:w-[56%] p-6 lg:p-7 flex flex-col justify-between">
                 <div>
-                  <span className="card-eyebrow">{service.eyebrow}</span>
-                  <div className="service-title">
-                    <div className="service-meta-top">
+                  <div className="service-meta-top">
+                    <div className="service-kicker-group">
+                      <span className="card-eyebrow">{service.eyebrow}</span>
                       <small className="service-tag">{service.subtitle}</small>
-                      <span className="service-price-badge">{service.price}</span>
                     </div>
+                    <span className="service-price-badge">{service.price}</span>
+                  </div>
+                  <div className="service-title">
                     <h3>{service.title}</h3>
                   </div>
-                  <span className="service-combo">{service.combo}</span>
+                  {service.combo && <span className="service-combo">{service.combo}</span>}
                   <p className="service-desc">{service.desc}</p>
                   <ul>
                     {service.points.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                 </div>
-                <a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+                <a className="text-link service-cta mt-auto pt-4" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                   Consultar turno por DM <Arrow />
                 </a>
               </div>
@@ -567,7 +639,7 @@ function App() {
         </div>
         <div className="services-extra-note">
           <p>
-            ✦ <strong>Lavado con shampoo neutro:</strong> $12.000 &nbsp;•&nbsp; <strong>Adicional por extra cantidad de pelo:</strong> $12.000
+            ✦ <strong>Lavado con shampoo neutro:</strong> $12.000 &nbsp;·&nbsp; <strong>Adicional por extra cantidad de pelo:</strong> $12.000
           </p>
         </div>
       </section>
@@ -587,6 +659,7 @@ function App() {
               <BeforeAfterSlider
                 beforeImg={result.beforeImg}
                 afterImg={result.afterImg}
+                title={result.title}
               />
               <div className="result-copy">
                 <span>{result.number}</span>
@@ -598,7 +671,7 @@ function App() {
             </article>
           ))}
         </div>
-        <a className="pill outline" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+        <a className="pill outline" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Ver más en Instagram @clhairstudio.ba <Arrow />
         </a>
       </section>
@@ -648,6 +721,8 @@ function App() {
                 src={fideliteImg}
                 alt={`Máscara Fidelité ${fideliteVariantName}`}
                 className="product-bottle max-h-56 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
                 style={{
                   opacity: isFading ? 0.2 : 1,
                   transform: isFading ? 'translateY(-6px) scale(0.96)' : undefined,
@@ -668,6 +743,7 @@ function App() {
                 <div className="variant-selector" role="group" aria-label="Variedad de Máscara Fidelité">
                   <button
                     type="button"
+                    aria-pressed={fideliteVariant === 'keratina'}
                     className={`variant-pill ${fideliteVariant === 'keratina' ? 'active' : ''}`}
                     onClick={() => handleFideliteVariant('keratina')}
                   >
@@ -675,6 +751,7 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={fideliteVariant === 'almendras'}
                     className={`variant-pill ${fideliteVariant === 'almendras' ? 'active' : ''}`}
                     onClick={() => handleFideliteVariant('almendras')}
                   >
@@ -682,6 +759,7 @@ function App() {
                   </button>
                   <button
                     type="button"
+                    aria-pressed={fideliteVariant === 'coco'}
                     className={`variant-pill ${fideliteVariant === 'coco' ? 'active' : ''}`}
                     onClick={() => handleFideliteVariant('coco')}
                   >
@@ -693,7 +771,7 @@ function App() {
                 className="pill primary product-card-cta mt-auto"
                 href={INSTAGRAM_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Consultar stock por DM <Arrow />
               </a>
@@ -709,6 +787,8 @@ function App() {
                 src={rosaJericoProtector}
                 alt="Protector Térmico Rosa de Jericó"
                 className="product-bottle max-h-56 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="product-content flex-1 flex flex-col justify-between">
@@ -726,7 +806,7 @@ function App() {
                 className="pill primary product-card-cta mt-auto"
                 href={INSTAGRAM_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Consultar stock por DM <Arrow />
               </a>
@@ -742,6 +822,8 @@ function App() {
                 src={mythicalArgan}
                 alt="Mythical Argán Fidelité"
                 className="product-bottle max-h-56 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="product-content flex-1 flex flex-col justify-between">
@@ -759,7 +841,7 @@ function App() {
                 className="pill primary product-card-cta mt-auto"
                 href={INSTAGRAM_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Consultar stock por DM <Arrow />
               </a>
@@ -775,6 +857,8 @@ function App() {
                 src={hanPlex}
                 alt="Bálsamo Intensivo Han Plex"
                 className="product-bottle max-h-56 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="product-content flex-1 flex flex-col justify-between">
@@ -792,7 +876,7 @@ function App() {
                 className="pill primary product-card-cta mt-auto"
                 href={INSTAGRAM_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Consultar stock por DM <Arrow />
               </a>
@@ -808,6 +892,8 @@ function App() {
                 src={rosaJericoMascara}
                 alt="Máscara Rosa de Jericó"
                 className="product-bottle max-h-56 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="product-content flex-1 flex flex-col justify-between">
@@ -825,7 +911,7 @@ function App() {
                 className="pill primary product-card-cta mt-auto"
                 href={INSTAGRAM_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Consultar stock por DM <Arrow />
               </a>
@@ -841,6 +927,8 @@ function App() {
                 src={karseell}
                 alt="Karseell Maca Power Collagen"
                 className="product-bottle max-h-56 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="product-content flex-1 flex flex-col justify-between">
@@ -858,7 +946,7 @@ function App() {
                 className="pill primary product-card-cta mt-auto"
                 href={INSTAGRAM_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Consultar stock por DM <Arrow />
               </a>
@@ -919,6 +1007,8 @@ function App() {
                 src={candeImg}
                 alt="Candela Luján Lestido en CL Hair Studio"
                 className="cande-portrait-img w-full max-w-[440px] h-auto object-contain rounded-2xl"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -938,7 +1028,7 @@ function App() {
                 <span className="location-hint">✦ La dirección exacta se envía al confirmar el turno</span>
               </p>
             </div>
-            <a className="pill cream" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+            <a className="pill cream" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               Escribile a Cande por DM <Arrow />
             </a>
           </div>
@@ -1001,7 +1091,7 @@ function App() {
                 <h3>Escribime por DM de Instagram</h3>
                 <p>
                   Contame qué servicio buscás o mandame una foto de tu pelo actual por DM a{' '}
-                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="underline font-medium">
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="underline font-medium">
                     @clhairstudio.ba
                   </a>{' '}
                   para evaluar tu caso.
@@ -1032,17 +1122,17 @@ function App() {
           <div className="eyebrow"><span />Antes de venir</div>
           <h2>Preguntas <em>frecuentes</em></h2>
           <p>Dudas respondidas por Cande con total transparencia sobre nuestros tratamientos.</p>
-          <a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Hacer otra consulta por DM <Arrow /></a>
+          <a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Hacer otra consulta por DM <Arrow /></a>
         </div>
         <div className="accordion">
           {faqs.map((faq, index) => {
             const open = index === openFaq
             return (
               <article className={open ? 'faq-item open' : 'faq-item'} key={faq.q}>
-                <button aria-expanded={open} onClick={() => setOpenFaq(open ? -1 : index)}>
+                <button type="button" aria-expanded={open} onClick={() => setOpenFaq(open ? -1 : index)}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <strong>{faq.q}</strong>
-                  <i>{open ? '−' : '+'}</i>
+                  <i aria-hidden="true">{open ? '−' : '+'}</i>
                 </button>
                 <div className="faq-answer"><p>{faq.a}</p></div>
               </article>
@@ -1058,13 +1148,15 @@ function App() {
           <h2>Hablemos de <em>tu pelo.</em></h2>
           <p>Escribinos por Instagram DM (@clhairstudio.ba) y te asesoramos de forma personalizada.</p>
         </div>
-        <a className="pill dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Escribir por Instagram DM <Arrow /></a>
+        <a className="pill dark" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Escribir por Instagram DM <Arrow /></a>
       </section>
+
+      </main>
 
       {/* Footer con Logo Oficial y Villa Luro */}
       <footer>
         <div className="footer-brand">
-          <img src={clLogoLight} alt="CL Hair Studio" className="footer-logo" />
+          <img src={clLogoLight} alt="CL Hair Studio" className="footer-logo" loading="lazy" decoding="async" />
           <p>Cabello saludable.<br />Tratamientos sin formol & Asesoramiento real.</p>
         </div>
         <div>
@@ -1083,7 +1175,7 @@ function App() {
         </div>
         <div>
           <span className="footer-label">Comunidad</span>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@clhairstudio.ba</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@clhairstudio.ba</a>
         </div>
         <div className="footer-bottom">
           <span>© 2026 CL Hair Studio · Candela Luján Lestido</span>

@@ -29,7 +29,7 @@ Especializado en **Alisado con células madres 100% libre de formol**, **Botox c
 - **Framework:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - **Bundler & Dev Server:** [Vite](https://vitejs.dev/)
 - **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/) + CSS Custom Properties
-- **Íconos:** [Lucide React](https://lucide.dev/)
+- **Íconos:** SVGs vectoriales inline livianos (cero librerías externas de íconos)
 - **Optimización de Assets:** Imágenes en formato WebP optimizadas con compresión de alta fidelidad.
 
 ---
@@ -38,7 +38,7 @@ Especializado en **Alisado con células madres 100% libre de formol**, **Botox c
 
 ```text
 CL Hair Studio/
-├── public/                 # Archivos estáticos y favicons
+├── public/                 # Archivos estáticos públicos (hero.webp para Open Graph y Schema.org)
 ├── src/
 │   ├── assets/
 │   │   ├── brand/          # Logotipos oficiales (cl-logo.png, cl-logo-light.png)
@@ -72,7 +72,7 @@ CL Hair Studio/
    ```bash
    npm run dev
    ```
-   La aplicación estará disponible en `http://localhost:5173/`.
+   La aplicación estará disponible en `http://localhost:8443/`.
 
 4. **Compilar para producción:**
    ```bash
