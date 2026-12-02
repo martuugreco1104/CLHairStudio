@@ -610,30 +610,6 @@ function App() {
         className={`section products products-section ${productsRevealed ? 'is-revealed' : ''}`}
         id="productos"
       >
-        {/* Trazado de luz neón orgánico del estudio con silueta fiel a la pared de hero.webp */}
-        <div className="organic-neon-divider" aria-hidden="true">
-          <svg viewBox="0 0 1200 180" fill="none" preserveAspectRatio="none" className="organic-neon-svg" style={{ overflow: 'visible' }}>
-            {/* Borde exterior naranja #FF7A2F de 4px con drop-shadow cálido */}
-            <path
-              d="M0,155 C70,150 95,125 140,122 C185,119 205,92 250,88 C295,84 315,52 365,45 C415,38 445,14 495,18 C545,22 570,58 625,52 C680,46 705,28 755,34 C805,40 825,74 875,68 C925,62 955,22 1015,24 C1075,26 1125,45 1135,72 C1142,92 1105,104 1085,92 C1065,80 1095,66 1145,74 L1200,82"
-              stroke="#FF7A2F"
-              strokeWidth="4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{
-                filter: 'drop-shadow(0 0 8px rgba(255, 122, 47, 0.75)) drop-shadow(0 0 20px rgba(217, 91, 22, 0.45))',
-              }}
-            />
-            {/* Tubo central incandescente #FFF8EE de 2px */}
-            <path
-              d="M0,155 C70,150 95,125 140,122 C185,119 205,92 250,88 C295,84 315,52 365,45 C415,38 445,14 495,18 C545,22 570,58 625,52 C680,46 705,28 755,34 C805,40 825,74 875,68 C925,62 955,22 1015,24 C1075,26 1125,45 1135,72 C1142,92 1105,104 1085,92 C1065,80 1095,66 1145,74 L1200,82"
-              stroke="#FFF8EE"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
         <div className="section-heading products-heading-with-nav">
           <div>
             <div className="eyebrow"><span />Cuidado en casa</div>
@@ -660,9 +636,12 @@ function App() {
           </div>
         </div>
 
-        <div className="products-carousel-track items-stretch" ref={productsCarouselRef}>
+        <div
+          className="products-carousel-track grid grid-flow-col auto-cols-[82%] sm:auto-cols-[46%] lg:auto-cols-[calc((100%-3rem)/3)] items-stretch gap-6"
+          ref={productsCarouselRef}
+        >
           {/* Card 1 — Máscaras Fidelité con selector interactivo */}
-          <article className="product-card flex flex-col" style={{ '--stagger': 0 } as React.CSSProperties}>
+          <article className="product-card h-full flex flex-col" style={{ '--stagger': 0 } as React.CSSProperties}>
             <div className="product-pedestal h-64">
               <div className="pedestal-halo" aria-hidden="true" />
               <div className="pedestal-shadow" aria-hidden="true" />
@@ -723,7 +702,7 @@ function App() {
           </article>
 
           {/* Card 2 — Protector Térmico Rosa de Jericó */}
-          <article className="product-card flex flex-col" style={{ '--stagger': 1 } as React.CSSProperties}>
+          <article className="product-card h-full flex flex-col" style={{ '--stagger': 1 } as React.CSSProperties}>
             <div className="product-pedestal h-64">
               <div className="pedestal-halo" aria-hidden="true" />
               <div className="pedestal-shadow" aria-hidden="true" />
@@ -756,7 +735,7 @@ function App() {
           </article>
 
           {/* Card 3 — Mythical Argán Fidelité */}
-          <article className="product-card flex flex-col" style={{ '--stagger': 2 } as React.CSSProperties}>
+          <article className="product-card h-full flex flex-col" style={{ '--stagger': 2 } as React.CSSProperties}>
             <div className="product-pedestal h-64">
               <div className="pedestal-halo" aria-hidden="true" />
               <div className="pedestal-shadow" aria-hidden="true" />
@@ -789,7 +768,7 @@ function App() {
           </article>
 
           {/* Card 4 — Bálsamo Intensivo Han Plex */}
-          <article className="product-card flex flex-col" style={{ '--stagger': 3 } as React.CSSProperties}>
+          <article className="product-card h-full flex flex-col" style={{ '--stagger': 3 } as React.CSSProperties}>
             <div className="product-pedestal h-64">
               <div className="pedestal-halo" aria-hidden="true" />
               <div className="pedestal-shadow" aria-hidden="true" />
@@ -822,7 +801,7 @@ function App() {
           </article>
 
           {/* Card 5 — Máscara Rosa de Jericó */}
-          <article className="product-card flex flex-col" style={{ '--stagger': 4 } as React.CSSProperties}>
+          <article className="product-card h-full flex flex-col" style={{ '--stagger': 4 } as React.CSSProperties}>
             <div className="product-pedestal h-64">
               <div className="pedestal-halo" aria-hidden="true" />
               <div className="pedestal-shadow" aria-hidden="true" />
@@ -855,7 +834,7 @@ function App() {
           </article>
 
           {/* Card 6 — Karseell Maca Power Collagen */}
-          <article className="product-card flex flex-col" style={{ '--stagger': 5 } as React.CSSProperties}>
+          <article className="product-card h-full flex flex-col" style={{ '--stagger': 5 } as React.CSSProperties}>
             <div className="product-pedestal h-64">
               <div className="pedestal-halo" aria-hidden="true" />
               <div className="pedestal-shadow" aria-hidden="true" />

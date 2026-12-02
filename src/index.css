@@ -379,26 +379,6 @@ h1 em, h2 em { color: var(--orange); font-style: italic; font-weight: 400; }
 .pill.outline { border-color: var(--olive); color: var(--olive-dark); }
 .pill.outline:hover { background: var(--olive); color: var(--cream); }
 
-/* Trazado orgánico de luz neón entre Resultados y Productos */
-.organic-neon-divider {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto clamp(20px, 3.5vw, 36px);
-  padding: 0 clamp(16px, 3vw, 24px);
-  pointer-events: none;
-  position: relative;
-  z-index: 2;
-  overflow: visible;
-  background: transparent;
-}
-
-.organic-neon-svg {
-  width: 100%;
-  height: clamp(65px, 8.5vw, 110px);
-  display: block;
-  overflow: visible;
-}
-
 /* Sección: Productos en el Estudio */
 .products {
   background: var(--sand);
@@ -446,13 +426,11 @@ h1 em, h2 em { color: var(--orange); font-style: italic; font-weight: 400; }
 }
 
 .products-carousel-track {
-  display: flex;
-  gap: 24px;
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
-  padding: 10px 4px 28px;
+  padding: 10px 0 28px;
   scrollbar-width: none;
 }
 .products-carousel-track::-webkit-scrollbar {
@@ -467,10 +445,8 @@ h1 em, h2 em { color: var(--orange); font-style: italic; font-weight: 400; }
   box-shadow: 0 4px 18px rgba(30, 27, 22, 0.04);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   height: 100%;
-  flex: 0 0 calc((100% - 48px) / 3);
-  min-width: calc((100% - 48px) / 3);
+  min-width: 0;
   scroll-snap-align: start;
   opacity: 0;
   transform: translateY(24px);
@@ -492,6 +468,7 @@ h1 em, h2 em { color: var(--orange); font-style: italic; font-weight: 400; }
 /* Área de imagen h-64 con envase max-h-56 y resplandor circular cálido */
 .product-pedestal {
   height: 256px;
+  flex-shrink: 0;
   background: linear-gradient(180deg, #F9F1E5 0%, #FCF5EB 100%);
   position: relative;
   display: flex;
@@ -648,7 +625,7 @@ h1 em, h2 em { color: var(--orange); font-style: italic; font-weight: 400; }
 .testimonials-strip {
   background: var(--cream);
   border-top: 1px solid rgb(107 107 50 / 18%);
-  border-bottom: 1px solid rgb(107 107 50 / 18%);
+  border-bottom: none;
   padding: 60px clamp(24px, 7vw, 112px);
   position: relative;
   z-index: 1;
@@ -916,17 +893,10 @@ footer > div > a:hover { color: var(--orange); }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .product-card {
-    flex: 0 0 calc((100% - 24px) / 2);
-    min-width: calc((100% - 24px) / 2);
-  }
 }
 
 @media (max-width: 768px) {
   .product-card {
-    flex: 0 0 84%;
-    max-width: 320px;
-    min-width: 275px;
     scroll-snap-align: center;
   }
 }
@@ -1217,4 +1187,11 @@ footer > div > a:hover { color: var(--orange); }
   .product-bottle { transform: none !important; }
   .pedestal-shadow { transform: none !important; }
   .pedestal-halo { opacity: 0 !important; }
+}
+
+/* Ocultar badge/widget flotante de Netlify */
+iframe[src*="netlify"],
+#netlify-identity-widget,
+[data-netlify-deploy-id] {
+  display: none !important;
 }
