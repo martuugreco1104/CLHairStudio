@@ -1,6 +1,6 @@
 # CL Hair Studio ✦ Villa Luro
 
-Sitio web oficial y landing page interactiva de **CL Hair Studio** (`@clhairstyle.ba`), estudio capilar privado liderado por **Candela Luján Lestido** en Villa Luro, Ciudad Autónoma de Buenos Aires.
+Sitio web oficial y landing page interactiva de **CL Hair Studio** (`@clhairstudio.ba`), estudio capilar privado liderado por **Candela Luján Lestido** en Villa Luro, Ciudad Autónoma de Buenos Aires.
 
 Especializado en **Alisado con células madres 100% libre de formol**, **Botox capilar restaurador**, **Cortes con asesoramiento personalizado** y **Peinados para eventos**, con un enfoque de salud capilar sin daños ni vapores tóxicos.
 
@@ -98,6 +98,6 @@ CL Hair Studio/
 
 ## ✦ Contacto y Ubicación
 
-- **Instagram Oficial:** [@clhairstyle.ba](https://www.instagram.com/clhairstyle.ba/)
+- **Instagram Oficial:** [@clhairstudio.ba](https://www.instagram.com/clhairstudio.ba/)
 - **Ubicación:** Villa Luro, CABA (zona Av. Juan B. Justo y Av. Lope de Vega).
 - **Atención:** Turnos personalizados y privados coordinados exclusivamente vía Instagram DM.

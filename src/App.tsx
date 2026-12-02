@@ -27,8 +27,7 @@ import rosaJericoMascara from './assets/productos/rosa-jerico-mascara.webp'
 import karseell from './assets/productos/karseell.webp'
 
 // Canal único oficial por Instagram DM
-const instagramDm = 'https://www.instagram.com/clhairstyle.ba/'
-const instagramUrl = 'https://www.instagram.com/clhairstyle.ba/'
+const INSTAGRAM_URL = 'https://www.instagram.com/clhairstudio.ba/'
 
 function Arrow({ down = false }: { down?: boolean }) {
   return (
@@ -280,7 +279,7 @@ const faqs = [
   },
   {
     q: '¿Cómo reservo turno?',
-    a: 'Por mensaje directo en Instagram (@clhairstyle.ba). Ahí me contás qué servicio buscás o me mandás una foto de tu pelo actual para evaluar juntas el diagnóstico, día y horario.',
+    a: 'Por mensaje directo en Instagram (@clhairstudio.ba). Ahí me contás qué servicio buscás o me mandás una foto de tu pelo actual para evaluar juntas el diagnóstico, día y horario.',
   },
 ]
 
@@ -408,13 +407,13 @@ function App() {
           </div>
 
           <div className="mobile-menu-footer">
-            <a className="pill primary mobile-menu-cta" href={instagramDm} target="_blank" rel="noreferrer" onClick={closeMenu}>
+            <a className="pill primary mobile-menu-cta" href={INSTAGRAM_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
               Escribime por DM <Arrow />
             </a>
             <div className="mobile-menu-info">
               <p>📍 Villa Luro, CABA · Cerca de Av. Juan B. Justo y Av. Lope de Vega</p>
               <p className="mobile-menu-hint">✦ La dirección exacta se envía al confirmar el turno</p>
-              <p className="mobile-menu-handle">@clhairstyle.ba</p>
+              <p className="mobile-menu-handle">@clhairstudio.ba</p>
             </div>
           </div>
         </div>
@@ -435,7 +434,7 @@ function App() {
           <a href="#preguntas">Preguntas</a>
         </nav>
 
-        <a className="pill primary nav-cta whitespace-nowrap" href={instagramDm} target="_blank" rel="noreferrer">
+        <a className="pill primary nav-cta whitespace-nowrap" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
           Reservar turno <Arrow />
         </a>
 
@@ -468,7 +467,7 @@ function App() {
             Alisado con células madres sin formol, botox capilar, cortes con asesoramiento y peinados en nuestro estudio de Villa Luro. Pelo saludable, sin daño y sin vapores tóxicos.
           </p>
           <div className="hero-actions">
-            <a className="pill primary" href={instagramDm} target="_blank" rel="noreferrer">
+            <a className="pill primary" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
               Reservar turno <Arrow />
             </a>
             <a className="pill ghost" href="#servicios">
@@ -559,7 +558,7 @@ function App() {
                     {service.points.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                 </div>
-                <a className="text-link" href={instagramDm} target="_blank" rel="noreferrer">
+                <a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
                   Consultar turno por DM <Arrow />
                 </a>
               </div>
@@ -599,8 +598,8 @@ function App() {
             </article>
           ))}
         </div>
-        <a className="pill outline" href={instagramUrl} target="_blank" rel="noreferrer">
-          Ver más en Instagram @clhairstyle.ba <Arrow />
+        <a className="pill outline" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+          Ver más en Instagram @clhairstudio.ba <Arrow />
         </a>
       </section>
 
@@ -692,7 +691,7 @@ function App() {
               </div>
               <a
                 className="pill primary product-card-cta mt-auto"
-                href={instagramDm}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -725,7 +724,7 @@ function App() {
               </div>
               <a
                 className="pill primary product-card-cta mt-auto"
-                href={instagramDm}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -758,7 +757,7 @@ function App() {
               </div>
               <a
                 className="pill primary product-card-cta mt-auto"
-                href={instagramDm}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -791,7 +790,7 @@ function App() {
               </div>
               <a
                 className="pill primary product-card-cta mt-auto"
-                href={instagramDm}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -824,7 +823,7 @@ function App() {
               </div>
               <a
                 className="pill primary product-card-cta mt-auto"
-                href={instagramDm}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -857,7 +856,7 @@ function App() {
               </div>
               <a
                 className="pill primary product-card-cta mt-auto"
-                href={instagramDm}
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -939,7 +938,7 @@ function App() {
                 <span className="location-hint">✦ La dirección exacta se envía al confirmar el turno</span>
               </p>
             </div>
-            <a className="pill cream" href={instagramDm} target="_blank" rel="noreferrer">
+            <a className="pill cream" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
               Escribile a Cande por DM <Arrow />
             </a>
           </div>
@@ -1000,7 +999,13 @@ function App() {
               <span className="step-number">01</span>
               <div>
                 <h3>Escribime por DM de Instagram</h3>
-                <p>Contame qué servicio buscás o mandame una foto de tu pelo actual para evaluar tu caso.</p>
+                <p>
+                  Contame qué servicio buscás o mandame una foto de tu pelo actual por DM a{' '}
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="underline font-medium">
+                    @clhairstudio.ba
+                  </a>{' '}
+                  para evaluar tu caso.
+                </p>
               </div>
             </article>
             <article className="step-card">
@@ -1027,7 +1032,7 @@ function App() {
           <div className="eyebrow"><span />Antes de venir</div>
           <h2>Preguntas <em>frecuentes</em></h2>
           <p>Dudas respondidas por Cande con total transparencia sobre nuestros tratamientos.</p>
-          <a className="text-link" href={instagramDm} target="_blank" rel="noreferrer">Hacer otra consulta por DM <Arrow /></a>
+          <a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Hacer otra consulta por DM <Arrow /></a>
         </div>
         <div className="accordion">
           {faqs.map((faq, index) => {
@@ -1051,9 +1056,9 @@ function App() {
         <div>
           <span className="cta-kicker">Tu próximo buen día de pelo empieza acá</span>
           <h2>Hablemos de <em>tu pelo.</em></h2>
-          <p>Escribinos por Instagram DM (@clhairstyle.ba) y te asesoramos de forma personalizada.</p>
+          <p>Escribinos por Instagram DM (@clhairstudio.ba) y te asesoramos de forma personalizada.</p>
         </div>
-        <a className="pill dark" href={instagramDm} target="_blank" rel="noreferrer">Escribir por Instagram DM <Arrow /></a>
+        <a className="pill dark" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Escribir por Instagram DM <Arrow /></a>
       </section>
 
       {/* Footer con Logo Oficial y Villa Luro */}
@@ -1078,7 +1083,7 @@ function App() {
         </div>
         <div>
           <span className="footer-label">Comunidad</span>
-          <a href={instagramUrl} target="_blank" rel="noreferrer">@clhairstyle.ba</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@clhairstudio.ba</a>
         </div>
         <div className="footer-bottom">
           <span>© 2026 CL Hair Studio · Candela Luján Lestido</span>
